@@ -6,6 +6,10 @@ JSON с UTF-8/Base64, SQLite без дублей и локальный HTTP API.
 
 **[Скачать 0.2.0-rc.4](https://github.com/yellow444/epgu-bell/releases/tag/v0.2.0-rc.4)**
 
+<a href="https://infostart.ru/1c/articles/2861922/"><img src="https://infostart.ru/bitrix/templates/sandbox_empty/assets/tpl/abo/img/logo.svg" alt="Инфостарт" width="160"></a>
+
+[Уведомления Госуслуг в 1С: импорт снимка Bell без дублей](https://infostart.ru/1c/articles/2861922/)
+
 В rc.4 добавлены постраничный сбор, курсор выгрузки накопленной базы,
 схема снимков 1.3 и примеры интеграций. Windows x64 установщик и образ
 linux/amd64 требуют Docker Desktop в режиме Linux containers.
