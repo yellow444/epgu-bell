@@ -9,19 +9,20 @@ EPGU Bell Free выгружает уведомления Госуслуг из �
 - **От 35 000 ₽** - интеграция под ключ с 1С, Битрикс24, ЕСИА, Госключом или услугами ЕПГУ. Работаем и на субподряде.
 - **По запросу** - Bell Multi для нескольких организаций и отдельная коммерческая лицензия на веб-часть EPGU. [Условия и порядок заказа](DISTRIBUTION.md).
 
-**[Скачать 0.2.0-rc.4](https://github.com/yellow444/epgu-bell/releases/tag/v0.2.0-rc.4)**
+**[Скачать Bell Free 0.2.0-rc.5 для Windows (ZIP)](https://github.com/yellow444/epgu-bell/releases/download/v0.2.0-rc.5/EPGU-Bell-Free-0.2.0-rc.5-windows-amd64.zip)** · [Что изменилось и SHA-256](https://github.com/yellow444/epgu-bell/releases/tag/v0.2.0-rc.5)
 
-<a href="https://infostart.ru/1c/articles/2861922/"><img src="https://infostart.ru/bitrix/templates/sandbox_empty/assets/tpl/abo/img/logo.svg" alt="Инфостарт" width="160"></a>
+## Полезно? Поставьте звезду на GitHub
 
-[Уведомления Госуслуг в 1С: импорт снимка Bell без дублей](https://infostart.ru/1c/articles/2861922/)
+[![Звёзды GitHub](https://img.shields.io/github/stars/yellow444/epgu-bell?style=flat&logo=github&label=Stars)](https://github.com/yellow444/epgu-bell#start-of-content)
+[![Клонирования и просмотры за 7 дней](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyellow444%2Fepgu%2Ftraffic-badges%2Fepgu-bell.json&cacheSeconds=3600)](https://github.com/yellow444/epgu/tree/traffic-badges)
+[![Загрузки ZIP rc.5](https://img.shields.io/github/downloads/yellow444/epgu-bell/v0.2.0-rc.5/EPGU-Bell-Free-0.2.0-rc.5-windows-amd64.zip?label=ZIP%20downloads)](https://github.com/yellow444/epgu-bell/releases/tag/v0.2.0-rc.5)
 
-[Как Bell читает уведомления Госуслуг с нескольких страниц](https://habr.com/ru/articles/1115184/) · [Открыть пример JSON с двумя уведомлениями](./examples/snapshot.mock.json).
+[Импорт уведомлений в 1С без дублей](https://infostart.ru/1c/articles/2861922/) · [Пример JSON](./examples/snapshot.mock.json)
 
 **Выберите инструмент.** Bell выгружает уведомления для 1С и Битрикс24, [EPGU](https://github.com/yellow444/epgu) предоставляет REST-шлюз с веб-интерфейсом и реестром услуг, а [python-epgu](https://github.com/yellow444/python-epgu) даёт SDK для своего Python-кода.
 
-В rc.4 добавлены постраничный сбор, курсор выгрузки накопленной базы,
-схема снимков 1.3 и примеры интеграций. Windows x64 установщик и образ
-linux/amd64 требуют Docker Desktop в режиме Linux containers.
+Для установки на Windows x64 нужен Docker Desktop в режиме Linux containers.
+В rc.5 контакт поддержки и предложение о субподряде видны при запуске CLI и в справке.
 
 [API](docs/API.md) · [Пагинация](docs/PAGINATION.md) · [Интеграции](docs/INTEGRATIONS.md) · [Автоматизации](docs/AUTOMATION_RECIPES.md)
 
@@ -48,10 +49,7 @@ $checkRoot = Join-Path $env:LOCALAPPDATA ('Bell Free Check ' + [guid]::NewGuid()
 python examples/check_single_org.py --package C:/Downloads/BellFree --output "$checkRoot"
 ```
 
-Он проверяет установку, headless Demo, JSON/Base64, локальный HTTP API,
-постраничное чтение, повтор без дублей и отказ другой организации. Нужен
-только Free-пакет, реальные сессии и Multi не подключаются. Скрипт останавливает
-свой API-контейнер и удаляет свой временный токен. Рабочие установки не меняет.
+Скрипт проверяет установку, Demo, API и повторный импорт без дублей на двух синтетических уведомлениях.
 
 ## Своя организация
 
@@ -79,16 +77,12 @@ Status и Stop; список параметров доступен через `e
 
 ## Состав и хеши
 
-В ZIP есть checksums.json для каждого файла и application-provenance.json
-с хешем исходных входов сборки приложения. Сборка сверяет этот хеш с образом.
-В релизе дополнительно размещены SHA256 архива и release-evidence.json,
-который связывает публичный коммит документации, образ и хеш пакета.
-Политика проверки: [PRIVACY.md](docs/PRIVACY.md).
+SHA-256 архива и результаты проверки опубликованы в релизе. Состав и проверка слоёв описаны в [PRIVACY.md](docs/PRIVACY.md).
 
 ## Технические границы
 
 Bell Free поставляется бесплатно для одной организации на установку. Исходники
-приложения и Multi закрыты. Установщик rc.4 не подписан издателем. Выпуск
+приложения и Multi закрыты. Установщик rc.5 не подписан издателем. Выпуск
 предназначен для пилота.
 
 Bell читает уведомления выбранного представления. Для определения статуса
@@ -97,11 +91,11 @@ Bell читает уведомления выбранного представл
 
 ### Что проверено
 
-- Готовый rc.4 проверен на имитации ответов для контекста, JSON/Base64,
+- Готовый rc.5 проверен на имитации ответов для контекста, JSON/Base64,
   повторного приёма, страниц API и сохранности данных при ошибке сессии.
 - На предыдущем кандидате с теми же модулями коллектора живая TEST-лента
   дала 66 уведомлений с четырёх страниц. Повторный сбор не добавил дублей.
-  Новый живой вход для rc.4 не выполняли.
+  Новый живой вход для rc.5 не выполняли.
 - Python-клиент проверен на 1005 синтетических записях. Повтор добавил 0.
 - На учебной базе 1С первый импорт синтетического снимка добавил две строки,
   повтор добавил 0. Отдельный пример `BellReader.bsl` в 1С не запускался и
@@ -114,10 +108,3 @@ Bell читает уведомления выбранного представл
 JavaScript допускают обратный анализ. Закрытая поставка не означает
 техническую невозможность исследовать реализацию. Ограничение одной
 организацией защищает от случайного смешения данных и не является DRM.
-
-Проверка текста документации и примеров перед коммитом:
-
-```powershell
-python tools/check_text_style.py
-python tools/test_check_text_style.py
-```
