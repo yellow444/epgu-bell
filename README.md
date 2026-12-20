@@ -11,6 +11,8 @@ EPGU Bell Free выгружает уведомления Госуслуг из �
 
 **[Скачать Bell Free 0.2.0-rc.5 для Windows (ZIP)](https://github.com/yellow444/epgu-bell/releases/download/v0.2.0-rc.5/EPGU-Bell-Free-0.2.0-rc.5-windows-amd64.zip)** · [Что изменилось и SHA-256](https://github.com/yellow444/epgu-bell/releases/tag/v0.2.0-rc.5)
 
+**[Проверить импорт двух уведомлений без Docker](docs/INTEGRATIONS.md#проверить-обмен-без-госуслуг-и-без-1с)** · Нужен только Python 3.11+ и файлы примера. Первый импорт добавляет две записи, повторный - ноль.
+
 ## Полезно? Поставьте звезду на GitHub
 
 [![Звёзды GitHub](https://img.shields.io/github/stars/yellow444/epgu-bell?style=flat&logo=github&label=Stars)](https://github.com/yellow444/epgu-bell#start-of-content)
